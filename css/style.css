@@ -4,6 +4,8 @@
    ============================================================================ */
 
 :root {
+  color-scheme: only light;
+  forced-color-adjust: none;
   --bg-cream: #F4EFE1;
   --bg-cream-deep: #ECE5D3;
   --bg-card: #FFFDF8;
@@ -38,15 +40,20 @@
 }
 
 html {
+  color-scheme: only light;
+  forced-color-adjust: none;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
+  color-scheme: only light;
+  forced-color-adjust: none;
   font-family: var(--font-sans);
   color: var(--text-primary);
   background-color: var(--bg-cream);
+  background-image: linear-gradient(var(--bg-cream), var(--bg-cream));
   min-height: 100vh;
   line-height: 1.65;
   overflow-x: hidden;
@@ -82,9 +89,10 @@ body.cover-locked {
   max-width: 430px;
   min-height: 100vh;
   margin: 0 auto;
-  background:
+  background-color: var(--bg-cream);
+  background-image:
     radial-gradient(circle at 50% 0%, rgba(255, 252, 244, 0.85), transparent 36%),
-    var(--bg-cream);
+    linear-gradient(var(--bg-cream), var(--bg-cream));
   box-shadow: 0 28px 80px rgba(45, 39, 30, 0.22);
   overflow-x: clip;
 }
@@ -1117,6 +1125,7 @@ body.cover-locked {
   padding-top: 3.6rem;
   padding-bottom: 2.4rem;
   background-color: var(--bg-cream);
+  background-image: linear-gradient(var(--bg-cream), var(--bg-cream));
 }
 
 .save-date-sky-bg {
@@ -1616,7 +1625,8 @@ body.cover-locked {
   margin: 0 auto;
   padding: 2.35rem 1.5rem 2.2rem;
   border-radius: 20px;
-  background: #F6F4EC;
+  background-color: #F6F4EC;
+  background-image: linear-gradient(#F6F4EC, #F6F4EC);
   box-shadow: 0 18px 44px rgba(26, 48, 78, 0.13), 0 2px 10px rgba(26, 48, 78, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.75);
 }
@@ -2166,7 +2176,8 @@ body.cover-locked {
 .inv-footer {
   padding: 2.8rem 1.5rem 3.8rem;
   text-align: center;
-  background: #FAF9F4;
+  background-color: #FAF9F4;
+  background-image: linear-gradient(#FAF9F4, #FAF9F4);
   border-top: none;
   display: flex;
   flex-direction: column;
