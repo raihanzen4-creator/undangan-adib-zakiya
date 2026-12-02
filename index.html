@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Wedding Invitation</title>
+  <meta name="description" content="Digital Wedding Invitation" />
+
+  <!-- Google Fonts: Editorial Script + Clean Geometric Sans + Classic Serif + Arabic Calligraphy -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Satisfy&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="cover-locked">
+  <!-- Soft ambient backdrop visible on desktop screens -->
+  <div class="desktop-backdrop" aria-hidden="true"></div>
+
+  <!-- Main Mobile-First Editorial Canvas -->
+  <div class="invitation-shell" id="invitation-shell">
+    <!-- Subtle warm paper texture & ambient light layer -->
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- ================================================================ -->
+    <!-- 0. COVER OVERLAY (Locks scroll until "Open Invitation" clicked)  -->
+    <!-- ================================================================ -->
+    <section class="cover-overlay" id="cover-overlay" aria-label="Invitation Cover">
+      <div class="cover-ambient-glow" aria-hidden="true"></div>
+      <div class="cover-inner-frame" aria-hidden="true"></div>
+
+      <!-- Mode A: Full-Frame Untouched Opening Video (preserves 100% of video text & visuals) -->
+      <div class="cover-fullvideo-stage hidden" id="cover-fullvideo-stage">
+        <video
+          id="cover-video"
+          class="cover-video"
+          autoplay
+          loop
+          muted
+          playsinline
+          preload="auto"
+        ></video>
+        <button
+          type="button"
+          class="cover-video-hotspot"
+          id="btn-open-video-hotspot"
+          aria-label="Open Invitation"
+          title="Open Invitation"
+        ></button>
+      </div>
+
+      <!-- Mode B: Classic Static Image Cover (used when openingVideo is empty) -->
+      <div class="cover-inner" id="cover-inner">
+        <div class="cover-recipient cover-anim" style="--c-delay: 0.08s">
+          <span class="cover-dear" id="cover-dear">Dear,</span>
+          <span class="cover-guest-name" id="cover-guest-name">Guest</span>
+        </div>
+
+        <h1 class="script-title cover-headline cover-anim" id="cover-headline" style="--c-delay: 0.2s">You're Invited!</h1>
+
+        <div class="illustration-wrap cover-illustration cover-anim-zoom" id="cover-image-wrap" style="--c-delay: 0.32s">
+          <img
+            id="cover-image"
+            src="assets/images/couple-cover.jpg"
+            alt="Couple Illustration"
+            class="editorial-img"
+          />
+        </div>
+
+        <div class="cover-meta cover-anim" style="--c-delay: 0.44s">
+          <h2 class="couple-display" id="cover-couple-name">Nadia &amp; Raka</h2>
+          <p class="cover-date" id="cover-date">Saturday, 19th December 2026</p>
+        </div>
+
+        <button type="button" class="btn-pill btn-primary btn-open cover-anim-pop" id="btn-open-invitation" style="--c-delay: 0.58s">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+            <path d="M3.5 7l8.5 6 8.5-6"></path>
+          </svg>
+          <span id="btn-open-label">Open Invitation</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- MAIN SCROLLABLE INVITATION CONTENT                               -->
+    <!-- ================================================================ -->
+    <main class="invitation-main" id="invitation-main">
+
+      <!-- ============================================================== -->
+      <!-- 1. HERO + MUSIC PLAYER + QURANIC VERSE / QUOTE                 -->
+      <!-- ============================================================== -->
+      <section class="inv-section section-hero" id="section-hero">
+        <!-- Mode A: Full Custom "We're Getting Married!" Image Banner with 5 Working Music Controls -->
+        <div class="hero-banner-stage hidden" id="hero-banner-stage">
+          <img
+            id="hero-banner-image"
+            src="assets/images/hero-getting-married.jpg"
+            alt="We're Getting Married"
+            class="hero-banner-img"
+          />
+          <div class="hero-banner-fade" aria-hidden="true"></div>
+
+          <!-- 5 Interactive Music Hotspots aligned pixel-accurately over the image's music icons -->
+          <button
+            type="button"
+            class="banner-music-btn banner-btn-heart"
+            id="banner-btn-heart"
+            aria-label="Like song"
+            title="Like song"
+          >
+            <svg class="banner-heart-filled hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            class="banner-music-btn banner-btn-prev"
+            id="banner-btn-prev"
+            aria-label="Restart song"
+            title="Restart song"
+          ></button>
+
+          <button
+            type="button"
+            class="banner-music-btn banner-btn-play"
+            id="banner-btn-play"
+            aria-label="Play or pause song"
+            title="Play / Pause"
+          >
+            <span class="banner-pause-badge hidden" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6.5" y="5" width="3.8" height="14" rx="1"></rect>
+                <rect x="13.7" y="5" width="3.8" height="14" rx="1"></rect>
+              </svg>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            class="banner-music-btn banner-btn-next"
+            id="banner-btn-next"
+            aria-label="Replay song"
+            title="Replay song"
+          ></button>
+
+          <button
+            type="button"
+            class="banner-music-btn banner-btn-plus"
+            id="banner-btn-plus"
+            aria-label="Add to favorites"
+            title="Add to favorites"
+          ></button>
+        </div>
+
+        <!-- Mode B: Default HTML Hero + Music Player (shown when hero.fullBannerImage is empty) -->
+        <div class="hero-default-block" id="hero-default-block">
+          <p class="script-title hero-heading anim" data-anim="pop-down" id="hero-heading">We're Getting Married!</p>
+
+          <div class="illustration-wrap hero-illustration anim" data-anim="zoom-soft" data-delay="120">
+            <img
+              id="hero-image"
+              src="assets/images/couple-cover.jpg"
+              alt="Couple Illustration"
+              class="editorial-img"
+            />
+          </div>
+
+          <!-- Minimalist Music Player -->
+          <div class="music-player anim" data-anim="rise-scale" data-delay="180" id="music-player-block">
+            <p class="music-prompt" id="music-prompt">Click "play" button to listen our song..</p>
+
+            <div class="music-progress-wrap" aria-hidden="true">
+              <div class="music-progress-track">
+                <div class="music-progress-fill" id="music-progress-fill"></div>
+              </div>
+              <span class="music-track-title" id="music-track-title">Our Wedding Song</span>
+            </div>
+
+            <div class="music-controls">
+              <button type="button" class="music-btn" id="btn-music-heart" aria-label="Like song">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </button>
+
+              <button type="button" class="music-btn" id="btn-music-prev" aria-label="Restart song">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"></path>
+                </svg>
+              </button>
+
+              <button type="button" class="music-btn music-btn-play" id="btn-music-play" aria-label="Play or pause song">
+                <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8 5.14v14l11-7-11-7z"></path>
+                </svg>
+                <svg class="icon-pause hidden" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6 5h4v14H6zm8 0h4v14h-4z"></path>
+                </svg>
+              </button>
+
+              <button type="button" class="music-btn" id="btn-music-next" aria-label="Replay song">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 6h2v12h-2zm-10 12l8.5-6L6 6z"></path>
+                </svg>
+              </button>
+
+              <button type="button" class="music-btn" id="btn-music-plus" aria-label="Add to playlist">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M12 5v14M5 12h14"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode A: Clean Watercolor Sky + Hill Banner with LIVE ANIMATED Quote & Couple Name -->
+        <div class="quote-banner-stage hidden" id="quote-banner-stage">
+          <img
+            id="quote-banner-image"
+            src="assets/images/quote-hill-clean.jpg"
+            alt="Couple on Grassy Daisy Hill"
+            class="quote-banner-img"
+          />
+          <div class="sky-overlay-content">
+            <blockquote class="sky-quote-text anim" data-anim="blur-up" id="sky-quote-text"></blockquote>
+            <p class="sky-quote-source anim" data-anim="fade-up" data-delay="140" id="sky-quote-source">Surah Ar-Rum 21</p>
+
+            <!-- Couple Name slides smoothly FROM THE LEFT into the CENTER (matching IG video!) -->
+            <div class="sky-couple-lockup anim" data-anim="slide-left-far" data-delay="220" id="sky-couple-lockup">
+              <span class="sky-couple-line1" id="sky-couple-line1">Adib</span>
+              <span class="sky-couple-line2" id="sky-couple-line2">&amp; Zakya</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode B: Default HTML Quote + Hill Illustration (shown when quote.fullBannerImage is empty) -->
+        <div class="quote-default-block" id="quote-default-block">
+          <!-- Quote / Surah Ar-Rum 21 -->
+          <div class="quote-block" id="quote-block">
+            <div class="quote-ornament anim" data-anim="pop-spring" aria-hidden="true">“</div>
+            <blockquote class="quote-text anim" data-anim="blur-up" data-delay="90" id="quote-text"></blockquote>
+            <p class="quote-source anim" data-anim="fade-up" data-delay="210" id="quote-source">Surah Ar-Rum 21</p>
+          </div>
+
+          <!-- Couple on Grassy Hill Illustration -->
+          <div class="hill-feature" id="hill-dance-block">
+            <div class="illustration-wrap hill-illustration anim" data-anim="zoom-soft">
+              <img
+                id="hill-dance-image"
+                src="assets/images/couple-hill-dance.jpg"
+                alt="Couple Dancing on Grassy Hill"
+                class="editorial-img"
+              />
+            </div>
+            <p class="script-couple-caption anim" data-anim="slide-left" data-delay="140" id="hill-couple-name">Nadia &amp; Raka</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 2. GREETING & THE BRIDE & GROOM (Sage Green + Scalloped Lace!) -->
+      <!-- ============================================================== -->
+      <section class="inv-section section-couple section-tone-warm" id="section-couple">
+        <!-- Delicate white scalloped wave lace border at top (visible in sage theme) -->
+        <div class="couple-scallop-top hidden" id="couple-scallop-top" aria-hidden="true"></div>
+
+        <div class="greeting-block">
+          <!-- Ornate white Bismillah calligraphy image (slides from side to center!) -->
+          <div class="bismillah-img-wrap anim hidden" data-anim="slide-left-far" id="bismillah-img-wrap">
+            <img
+              id="bismillah-img"
+              src="assets/images/bismillah-white.png"
+              alt="Bismillahirrahmanirrahim"
+              class="bismillah-img"
+            />
+          </div>
+          <!-- Fallback Arabic text Bismillah (when bismillahImage is not set) -->
+          <p class="bismillah anim" data-anim="slide-left-far" id="bismillah-text" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+
+          <p class="salutation anim" data-anim="slide-right" data-delay="120" id="salutation-text">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+          <p class="intro-message anim" data-anim="blur-up" data-delay="210" id="intro-message"></p>
+        </div>
+
+        <div class="soft-divider anim" data-anim="expand-x" id="couple-soft-divider" aria-hidden="true">
+          <span class="divider-line"></span>
+          <svg class="divider-daisy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <circle cx="12" cy="12" r="2.3"></circle>
+            <path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4M6 6l2.8 2.8M15.2 15.2L18 18M18 6l-2.8 2.8M8.8 15.2L6 18"></path>
+          </svg>
+          <span class="divider-line"></span>
+        </div>
+
+        <div class="stacked-heading">
+          <span class="stacked-script anim" data-anim="slide-left" id="couple-heading-top">The</span>
+          <h2 class="stacked-caps anim" data-anim="slide-right" data-delay="100" id="couple-heading-main">BRIDE &amp; GROOM</h2>
+        </div>
+
+        <!-- Custom Bride Portrait inside Wavy Gold Frame + Gold Line-Art Silhouette -->
+        <div class="bride-art-stage anim hidden" data-anim="zoom-soft" data-delay="140" id="bride-art-stage">
+          <img
+            id="bride-art-img"
+            src="assets/images/bride-frame-art.jpg"
+            alt="The Bride Illustration"
+            class="bride-art-img"
+          />
+        </div>
+
+        <div class="couple-profiles">
+          <!-- Bride slides from LEFT to CENTER -->
+          <article class="person-card person-bride">
+            <h3 class="person-name anim" data-anim="slide-left-far" id="bride-name">Zakyatur Rosydah</h3>
+            <p class="person-parents anim" data-anim="slide-left" data-delay="140" id="bride-parents"></p>
+          </article>
+
+          <div class="ampersand-divider anim" data-anim="pop-spring" data-delay="120" aria-hidden="true">&amp;</div>
+
+          <!-- Custom Groom Portrait inside Wavy Gold Frame + Gold Line-Art Groom -->
+          <div class="groom-art-stage anim hidden" data-anim="zoom-soft" data-delay="120" id="groom-art-stage">
+            <img
+              id="groom-art-img"
+              src="assets/images/groom-frame-art.jpg"
+              alt="The Groom Illustration"
+              class="groom-art-img"
+            />
+          </div>
+
+          <!-- Groom slides from RIGHT to CENTER -->
+          <article class="person-card person-groom">
+            <h3 class="person-name anim" data-anim="slide-right-far" id="groom-name">Adib</h3>
+            <p class="person-parents anim" data-anim="slide-right" data-delay="140" id="groom-parents"></p>
+          </article>
+        </div>
+
+        <!-- Subtle scalloped bottom transition back to cream Save the Date -->
+        <div class="couple-scallop-bottom hidden" id="couple-scallop-bottom" aria-hidden="true"></div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 3. SAVE THE DATE + WATERCOLOR SKY + STROKE-DRAWN HEART + VENUE -->
+      <!-- ============================================================== -->
+      <section class="inv-section section-save-date" id="section-save-date">
+        <div class="save-date-sky-bg hidden" id="save-date-sky-bg" aria-hidden="true"></div>
+
+        <h2 class="save-date-lockup" id="save-date-heading" aria-label="Save the Date">
+          <span class="sd-line-top anim" data-anim="slide-left-far">Save</span>
+          <span class="sd-line-bottom anim" data-anim="slide-right-far" data-delay="130">
+            <span class="sd-word-the">the</span>
+            <span class="sd-word-date">Date</span>
+          </span>
+        </h2>
+
+        <div class="calendar-strip-wrap anim" data-anim="calendar-draw" data-delay="180" id="calendar-strip-wrap">
+          <p class="calendar-month" id="calendar-month">DECEMBER</p>
+          <div class="calendar-days" id="calendar-days" role="list" aria-label="Wedding date calendar strip"></div>
+          <p class="calendar-year" id="calendar-year">2026</p>
+        </div>
+
+        <div class="illustration-wrap venue-illustration anim" data-anim="zoom-soft" data-delay="140" id="venue-illustration-wrap">
+          <img
+            id="venue-image"
+            src="assets/images/save-date-venue.jpg"
+            alt="Wedding Venue Line Art Illustration"
+            class="editorial-img"
+          />
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 4. EVENT DETAILS (AKAD & WEDDING RECEPTION)                    -->
+      <!-- ============================================================== -->
+      <section class="inv-section section-events section-tone-warm" id="section-events">
+        <!-- Event 1 -->
+        <article class="event-block" id="event1-block">
+          <h2 class="script-title event-title anim" data-anim="slide-left" id="event1-title">Akad</h2>
+          <p class="event-date anim" data-anim="fade-up" data-delay="90" id="event1-date"></p>
+          <p class="event-time anim" data-anim="fade-up" data-delay="150" id="event1-time"></p>
+          <h3 class="event-venue anim" data-anim="fade-up" data-delay="210" id="event1-venue"></h3>
+          <p class="event-address anim" data-anim="fade-up" data-delay="270" id="event1-address"></p>
+          <a
+            id="event1-map-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-pill btn-primary btn-map anim hidden"
+            data-anim="btn-bounce-in"
+            data-delay="330"
+          >
+            <img src="assets/images/icon-gmaps.png" alt="" class="btn-brand-icon pin-bob" aria-hidden="true" />
+            <span class="btn-underline-text" data-i18n="seeLocation">See Location</span>
+          </a>
+        </article>
+
+        <!-- Event 2 -->
+        <article class="event-block" id="event2-block">
+          <h2 class="script-title event-title anim" data-anim="slide-right" id="event2-title">Wedding Reception</h2>
+          <p class="event-date anim" data-anim="fade-up" data-delay="90" id="event2-date"></p>
+          <p class="event-time anim" data-anim="fade-up" data-delay="150" id="event2-time"></p>
+          <h3 class="event-venue anim" data-anim="fade-up" data-delay="210" id="event2-venue"></h3>
+          <p class="event-address anim" data-anim="fade-up" data-delay="270" id="event2-address"></p>
+          <a
+            id="event2-map-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-pill btn-primary btn-map anim"
+            data-anim="btn-bounce-in"
+            data-delay="330"
+          >
+            <img src="assets/images/icon-gmaps.png" alt="" class="btn-brand-icon pin-bob" aria-hidden="true" />
+            <span class="btn-underline-text" data-i18n="seeLocation">See Location</span>
+          </a>
+        </article>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 5. THE WEDDING GIFT (Tilted Staggered Bank Cards + Slide WA!)  -->
+      <!-- ============================================================== -->
+      <section class="inv-section section-gift" id="section-gift">
+        <div class="gift-icon-wrap anim" data-anim="gift-drop" aria-hidden="true">
+          <svg class="line-icon-gift" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="16" width="28" height="5" rx="1"></rect>
+            <path d="M9 21v13a1.5 1.5 0 0 0 1.5 1.5h19A1.5 1.5 0 0 0 31 34V21"></path>
+            <path d="M20 16v19.5"></path>
+            <path d="M20 16c-1.5-4-7.5-5.5-8.5-2.5s4 4.5 8.5 2.5z"></path>
+            <path d="M20 16c1.5-4 7.5-5.5 8.5-2.5s-4 4.5-8.5 2.5z"></path>
+          </svg>
+        </div>
+
+        <div class="stacked-heading">
+          <span class="stacked-script anim" data-anim="pop-down" data-delay="90" id="gift-heading-top">The</span>
+          <h2 class="stacked-caps anim" data-anim="fade-up" data-delay="170" id="gift-heading-main">WEDDING<br />GIFT</h2>
+        </div>
+
+        <p class="section-lead anim" data-anim="blur-up" data-delay="230" id="gift-message"></p>
+
+        <!-- Staggered & Tilted Bank Cards (Right-tilted top, Left-tilted bottom) -->
+        <div class="bank-list" id="bank-list"></div>
+
+        <div class="physical-gift-block" id="physical-gift-block">
+          <p class="physical-gift-note anim" data-anim="fade-up" id="physical-gift-note"></p>
+          <!-- Slides from side into center -->
+          <a
+            id="btn-whatsapp-gift"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-pill btn-primary btn-wa-slide anim"
+            data-anim="slide-left-spring"
+            data-delay="140"
+          >
+            <img src="assets/images/icon-whatsapp.png" alt="" class="btn-brand-icon btn-wa-icon" aria-hidden="true" />
+            <span id="btn-whatsapp-label">Whatsapp Number</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 6 & 7. RSVP + WISH ON ONE CONTINUOUS SEAMLESS WATERCOLOR SKY   -->
+      <!-- ============================================================== -->
+      <div class="sky-cards-band">
+        <div class="sky-cards-bg" aria-hidden="true"></div>
+        <!-- Hand-drawn sage-green scalloped wave divider above RSVP -->
+        <div class="sky-scallop sky-scallop-top" aria-hidden="true"></div>
+
+        <!-- 6. RSVP -->
+        <section class="inv-section section-rsvp has-rsvp-sky" id="section-rsvp">
+          <div class="rsvp-paper-card anim" data-anim="rise-scale">
+            <h2 class="rsvp-serif-heading anim" data-anim="pop-spring" data-delay="80" id="rsvp-heading">RSVP</h2>
+            <p class="rsvp-card-lead anim" data-anim="blur-up" data-delay="140" id="rsvp-lead"></p>
+
+            <form class="rsvp-clean-form" id="rsvp-form" novalidate>
+              <div class="form-group anim" data-anim="slide-left" data-delay="180">
+                <label for="rsvp-name" class="rsvp-field-label" id="label-rsvp-name">Nama</label>
+                <input
+                  type="text"
+                  id="rsvp-name"
+                  name="name"
+                  class="rsvp-field-input"
+                  required
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="form-group anim" data-anim="slide-right" data-delay="250">
+                <span class="rsvp-field-label" id="label-rsvp-presence">Attendance</span>
+                <div class="rsvp-choice-stack">
+                  <label class="rsvp-choice-bar">
+                    <input type="radio" name="presence" value="attend" checked />
+                    <span class="rsvp-choice-label" id="opt-rsvp-attend">Accept with pleasure</span>
+                  </label>
+                  <label class="rsvp-choice-bar">
+                    <input type="radio" name="presence" value="decline" />
+                    <span class="rsvp-choice-label" id="opt-rsvp-decline">Decline with regret</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group anim" data-anim="slide-left" data-delay="320" id="rsvp-guests-group">
+                <label for="rsvp-guests" class="rsvp-field-label" id="label-rsvp-guests">Total Guest(s)</label>
+                <select id="rsvp-guests" name="guests" class="rsvp-field-input rsvp-field-select"></select>
+              </div>
+
+              <div class="rsvp-submit-wrap anim" data-anim="btn-bounce-in" data-delay="390">
+                <button type="submit" class="rsvp-navy-btn" id="btn-rsvp-submit">
+                  <span id="btn-rsvp-label">Send</span>
+                </button>
+              </div>
+
+              <p class="form-feedback hidden" id="rsvp-feedback" role="status"></p>
+            </form>
+          </div>
+        </section>
+
+        <!-- 7. WISH (GUESTBOOK) -->
+        <section class="inv-section section-wish has-wish-sky" id="section-wish">
+          <div class="rsvp-paper-card wish-paper-card anim" data-anim="rise-scale">
+            <h2 class="rsvp-serif-heading anim" data-anim="pop-spring" data-delay="80" id="wish-heading">WISH</h2>
+
+            <form class="rsvp-clean-form" id="wish-form" novalidate>
+              <div class="form-group anim" data-anim="slide-left" data-delay="140">
+                <label for="wish-name" class="rsvp-field-label" id="label-wish-name">Full Name</label>
+                <input
+                  type="text"
+                  id="wish-name"
+                  name="fullName"
+                  class="rsvp-field-input"
+                  required
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="form-group anim" data-anim="slide-right" data-delay="210">
+                <label for="wish-message" class="rsvp-field-label" id="label-wish-message">Write a Message</label>
+                <textarea
+                  id="wish-message"
+                  name="message"
+                  rows="3"
+                  class="rsvp-field-input form-textarea"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="rsvp-submit-wrap wish-submit-wrap anim" data-anim="btn-bounce-in" data-delay="280">
+                <button type="submit" class="rsvp-navy-btn" id="btn-wish-submit">
+                  <span id="btn-wish-label">Send</span>
+                </button>
+              </div>
+
+              <p class="form-feedback hidden" id="wish-feedback" role="status"></p>
+            </form>
+
+            <div class="wish-card-divider" aria-hidden="true"></div>
+
+            <div class="wish-feed" id="wish-feed" aria-live="polite"></div>
+
+            <button type="button" class="wish-more-btn hidden" id="btn-wish-more">
+              Load More
+            </button>
+          </div>
+        </section>
+
+        <!-- Hand-drawn sage-green scalloped wave divider below Wish (before See you there!) -->
+        <div class="sky-scallop sky-scallop-bottom" aria-hidden="true"></div>
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- 8. COUNTDOWN + ADD TO CALENDAR + CLOSING SCENE                 -->
+      <!-- ============================================================== -->
+      <section class="inv-section section-closing" id="section-closing">
+        <!-- Full storybook closing scene backdrop (shown when closing.fullSceneImage is set) -->
+        <img
+          id="closing-scene-bg"
+          src="assets/images/closing-scene-clean.jpg"
+          alt="Adib & Zakiya Sitting on Daisy Hillside"
+          class="closing-scene-bg hidden"
+        />
+
+        <div class="countdown-section" id="countdown-block">
+          <h2 class="script-title section-script-heading anim" data-anim="see-you-pop" id="closing-heading">See you there!</h2>
+
+          <div class="countdown-grid" aria-label="Countdown to wedding">
+            <div class="countdown-box anim" data-anim="cd-flip" data-delay="80">
+              <span class="countdown-num" id="cd-days">00</span>
+              <span class="countdown-unit" id="cd-label-days">Days</span>
+            </div>
+            <div class="countdown-box anim" data-anim="cd-flip" data-delay="170">
+              <span class="countdown-num" id="cd-hours">00</span>
+              <span class="countdown-unit" id="cd-label-hours">Hours</span>
+            </div>
+            <div class="countdown-box anim" data-anim="cd-flip" data-delay="260">
+              <span class="countdown-num" id="cd-mins">00</span>
+              <span class="countdown-unit" id="cd-label-mins">Mins</span>
+            </div>
+            <div class="countdown-box anim" data-anim="cd-flip" data-delay="350">
+              <span class="countdown-num" id="cd-secs">00</span>
+              <span class="countdown-unit" id="cd-label-secs">Secs</span>
+            </div>
+          </div>
+
+          <a
+            id="btn-add-calendar"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-pill btn-primary anim"
+            data-anim="slide-right-spring"
+            data-delay="380"
+          >
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2.5"></rect>
+              <path d="M16 2v4M8 2v4M3 10h18"></path>
+            </svg>
+            <span id="btn-calendar-label">Add to Calendar</span>
+          </a>
+        </div>
+
+        <!-- Default bottom illustration (hidden when fullSceneImage already contains the couple & names) -->
+        <div class="closing-feature" id="closing-default-feature">
+          <div class="illustration-wrap closing-illustration anim" data-anim="zoom-soft" data-delay="100">
+            <img
+              id="closing-image"
+              src="assets/images/couple-hill-closing.jpg"
+              alt="Couple on Grassy Hill"
+              class="editorial-img"
+            />
+          </div>
+          <p class="script-couple-caption anim" data-anim="pop-spring" data-delay="220" id="closing-couple-name">Adib &amp; Zakya</p>
+        </div>
+      </section>
+
+      <!-- ============================================================== -->
+      <!-- 9. FOOTER BRAND CREDIT                                         -->
+      <!-- ============================================================== -->
+      <footer class="inv-footer" id="inv-footer">
+        <div class="footer-logo-wrap anim hidden" data-anim="pop-spring" id="footer-logo-wrap">
+          <img
+            id="footer-brand-logo"
+            src="assets/images/footer-brand-ihan.png"
+            alt="Made with love by ihan.zf"
+            class="footer-brand-logo"
+          />
+        </div>
+
+        <p class="footer-credit" id="footer-credit-text">
+          Made with <span class="footer-heart" aria-hidden="true">♥</span> by
+          <strong id="footer-brand-name">ihan.zf</strong>
+        </p>
+
+        <a
+          id="footer-ig-link"
+          href="https://instagram.com/ihan.zf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-ig-btn anim"
+          data-anim="btn-bounce-in"
+          data-delay="120"
+          aria-label="Instagram ihan.zf"
+        >
+          <img src="assets/images/icon-instagram.png" alt="Instagram" class="footer-ig-img" />
+        </a>
+      </footer>
+    </main>
+
+    <!-- Floating Mini Vinyl Music Disc (visible after opening invitation) -->
+    <button
+      type="button"
+      class="floating-music-btn hidden"
+      id="floating-music-btn"
+      aria-label="Toggle music"
+      title="Play / Pause Music"
+    >
+      <img src="assets/images/icon-vinyl.png" alt="" class="floating-vinyl-img" aria-hidden="true" />
+    </button>
+
+    <!-- Optional Brand Watermark -->
+    <div class="brand-watermark hidden" id="brand-watermark">Studio Undangan</div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Hidden HTML5 Audio Element -->
+  <audio id="bg-audio" loop preload="metadata"></audio>
+
+  <!-- Master Client Data (Edit ONLY data.js for each new client!) -->
+  <script src="data.js"></script>
+  <!-- Invitation Engine -->
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2564 @@
+/* ============================================================================
+   EDITORIAL STORYBOOK WEDDING INVITATION — MASTER TEMPLATE STYLES (REVISED)
+   Richer warm editorial depth + choreographed directional & SVG draw motion
+   ============================================================================ */
+
+:root {
+  --bg-cream: #F4EFE1;
+  --bg-cream-deep: #ECE5D3;
+  --bg-card: #FFFDF8;
+  --bg-soft: #E9E1CE;
+  --text-primary: #3A3630;
+  --text-muted: #70695E;
+  --accent-yellow: #EBB522;
+  --accent-yellow-dark: #D69E10;
+  --accent-yellow-hover: #DDA714;
+  --accent-green: #728D64;
+  --accent-heart: #C94A4A;
+  --border-soft: rgba(58, 54, 48, 0.13);
+  --shadow-card: 0 12px 28px rgba(72, 60, 40, 0.1), 0 2px 6px rgba(72, 60, 40, 0.05);
+  --shadow-pill: 0 7px 18px rgba(235, 181, 34, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --font-script: "Satisfy", cursive;
+  --font-brush: "Kaushan Script", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-arabic: "Amiri", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--bg-cream);
+  min-height: 100vh;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+body.cover-locked {
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ============================================================================
+   DESKTOP AMBIENT BACKDROP & MOBILE-FIRST SHELL WITH PAPER DEPTH
+   ============================================================================ */
+
+.desktop-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 16% 20%, rgba(232, 200, 118, 0.5), transparent 50%),
+    radial-gradient(circle at 86% 78%, rgba(132, 169, 162, 0.5), transparent 54%),
+    linear-gradient(135deg, #E8DFC5 0%, #DBDCD3 48%, #B9CECD 100%);
+}
+
+.invitation-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 252, 244, 0.85), transparent 36%),
+    var(--bg-cream);
+  box-shadow: 0 28px 80px rgba(45, 39, 30, 0.22);
+  overflow-x: clip;
+}
+
+/* Tactile storybook fine-paper grain overlay so the background never looks flat */
+.paper-grain {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 90;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 480px) {
+  .desktop-backdrop {
+    display: none;
+  }
+  .invitation-shell,
+  .paper-grain {
+    max-width: 100%;
+    box-shadow: none;
+  }
+}
+
+/* Alternating subtle warm tonal band between sections for depth */
+.section-tone-warm {
+  background: linear-gradient(
+    180deg,
+    rgba(232, 222, 200, 0) 0%,
+    rgba(232, 222, 200, 0.42) 14%,
+    rgba(232, 222, 200, 0.46) 86%,
+    rgba(232, 222, 200, 0) 100%
+  );
+}
+
+/* ============================================================================
+   TYPOGRAPHY & SHARED ELEMENTS
+   ============================================================================ */
+
+.script-title {
+  font-family: var(--font-script);
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.section-script-heading {
+  font-size: 2.3rem;
+  margin-bottom: 0.75rem;
+}
+
+.stacked-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.stacked-script {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  line-height: 1.05;
+  color: var(--text-primary);
+}
+
+.stacked-caps {
+  font-family: var(--font-sans);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  line-height: 1.48;
+  margin-top: 0.15rem;
+}
+
+.section-lead {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  max-width: 315px;
+  margin: 0 auto 1.75rem;
+  line-height: 1.75;
+}
+
+.illustration-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+
+.editorial-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  -webkit-mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 58%, transparent 98%);
+  mask-image: radial-gradient(ellipse 74% 72% at 50% 50%, #000 58%, transparent 98%);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.cover-illustration .editorial-img,
+.hero-illustration .editorial-img {
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 62%, transparent 97%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 62%, transparent 97%);
+}
+
+.venue-illustration .editorial-img {
+  mix-blend-mode: multiply;
+  -webkit-mask-image: radial-gradient(ellipse 80% 76% at 50% 50%, #000 64%, transparent 98%);
+  mask-image: radial-gradient(ellipse 80% 76% at 50% 50%, #000 64%, transparent 98%);
+}
+
+/* Marigold Yellow Tactile Pill Buttons (with warm gradient depth) */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.8rem;
+  border-radius: 999px;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s var(--ease-spring), filter 0.22s ease, box-shadow 0.25s ease;
+}
+
+.btn-pill:active {
+  transform: scale(0.95);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #F3C43B 0%, var(--accent-yellow) 58%, #DFAA17 100%);
+  color: #2B2720;
+  box-shadow: var(--shadow-pill);
+  border: 1px solid rgba(195, 141, 10, 0.25);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.03);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 11px 24px rgba(235, 181, 34, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-outline {
+  background: rgba(255, 253, 248, 0.85);
+  color: var(--text-primary);
+  border: 1px solid var(--border-soft);
+  padding: 0.6rem 1.45rem;
+  font-size: 0.82rem;
+}
+
+.btn-outline:hover {
+  background-color: var(--bg-soft);
+}
+
+.btn-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.btn-brand-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.16));
+}
+
+.btn-wa-icon {
+  width: 21px;
+  height: 21px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  padding: 2px;
+}
+
+.btn-underline-text {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ============================================================================
+   0. COVER OVERLAY & ENTRANCE CHOREOGRAPHY
+   ============================================================================ */
+
+.cover-overlay {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 100;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 252, 244, 0.92) 0%, var(--bg-cream) 68%, #EAE2CE 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  overflow-y: auto;
+  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.78s ease;
+}
+
+.cover-overlay.is-opened {
+  transform: translate(-50%, -106%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cover-ambient-glow {
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(235, 181, 34, 0.14) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%);
+  pointer-events: none;
+  animation: ambientBreath 5.5s ease-in-out infinite;
+}
+
+@media (max-width: 480px) {
+  .cover-overlay {
+    max-width: 100%;
+  }
+}
+
+.cover-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.cover-anim {
+  opacity: 0;
+  animation: coverFadeUp 0.75s var(--ease-editorial) var(--c-delay, 0s) forwards;
+}
+
+.cover-anim-zoom {
+  opacity: 0;
+  animation: coverZoomIn 0.85s var(--ease-spring) var(--c-delay, 0s) forwards;
+}
+
+.cover-anim-pop {
+  opacity: 0;
+  animation:
+    coverPopIn 0.7s var(--ease-spring) var(--c-delay, 0s) forwards,
+    gentleFloat 2.8s ease-in-out 1.4s infinite;
+}
+
+.cover-recipient {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  margin-bottom: 0.15rem;
+}
+
+.cover-dear {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.cover-guest-name {
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cover-headline {
+  font-size: 2.45rem;
+  margin-bottom: 0.15rem;
+}
+
+.cover-illustration {
+  max-width: 268px;
+  margin: 0.2rem auto;
+}
+
+.cover-meta {
+  margin-top: 0.15rem;
+  margin-bottom: 0.95rem;
+}
+
+.couple-display {
+  font-family: var(--font-serif);
+  font-size: 1.95rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--text-primary);
+}
+
+.cover-date {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+  letter-spacing: 0.02em;
+}
+
+.cover-inner-frame {
+  display: none;
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(244, 239, 225, 0.34);
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Full-Frame Untouched Opening Video Mode (preserves 100% of client's video as-is) */
+.cover-overlay.has-opening-video {
+  background: var(--cover-video-bg, #505C48);
+  padding: 0;
+  overflow: hidden;
+}
+
+.cover-overlay.has-opening-video .cover-ambient-glow {
+  display: none;
+}
+
+.cover-fullvideo-stage {
+  position: relative;
+  z-index: 2;
+  aspect-ratio: 9 / 16;
+  width: min(100%, calc(100vh * 9 / 16));
+  width: min(100%, calc(100dvh * 9 / 16));
+  max-height: 100vh;
+  max-height: 100dvh;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-fullvideo-stage .cover-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Interactive clickable button aligned pixel-accurately over the video's "Open Invitation" button */
+.cover-video-hotspot {
+  position: absolute;
+  left: 31%;
+  top: 87.6%;
+  width: 38%;
+  height: 5.8%;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+  z-index: 5;
+  transition: box-shadow 0.22s ease, background-color 0.22s ease, transform 0.18s ease;
+}
+
+.cover-video-hotspot:hover,
+.cover-video-hotspot:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 2px rgba(250, 246, 236, 0.55);
+  outline: none;
+}
+
+.cover-video-hotspot:active {
+  transform: scale(0.97);
+}
+
+.btn-open {
+  padding: 0.82rem 2.1rem;
+}
+
+/* ============================================================================
+   INVITATION SECTIONS LAYOUT
+   ============================================================================ */
+
+.invitation-main {
+  width: 100%;
+}
+
+.inv-section {
+  padding: 3.6rem 1.65rem;
+  text-align: center;
+  position: relative;
+}
+
+.section-hero {
+  padding-top: 3.3rem;
+  padding-bottom: 2.5rem;
+}
+
+.section-hero.has-hero-banner {
+  padding-top: 0;
+}
+
+.section-hero.has-quote-banner {
+  padding-bottom: 0;
+}
+
+.hero-banner-stage {
+  position: relative;
+  margin: 0 -1.65rem 2.2rem;
+  width: calc(100% + 3.3rem);
+  overflow: hidden;
+  background: #55634E;
+}
+
+/* Seamlessly crossfade sky clouds between hero-getting-married.jpg and quote-hill-banner.jpg */
+.section-hero.has-quote-banner .hero-banner-stage {
+  margin-bottom: 0;
+}
+
+.section-hero.has-quote-banner .hero-banner-fade {
+  display: none;
+}
+
+.quote-banner-stage {
+  position: relative;
+  z-index: 2;
+  margin: 0 -1.65rem;
+  width: calc(100% + 3.3rem);
+  overflow: hidden;
+  background: transparent;
+}
+
+.section-hero.has-hero-banner.has-quote-banner .quote-banner-stage {
+  /* Overlap pure sky strips proportionally (11.2% of width ≈ 6.3% of 9:16 height) */
+  margin-top: -11.2%;
+}
+
+.quote-banner-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.section-hero.has-hero-banner.has-quote-banner .quote-banner-img {
+  /* Smooth S-curve cloud crossfade that reaches 100% solid BEFORE both hero bottom edge & quote text */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.22) 1.6%,
+    rgba(0, 0, 0, 0.68) 3.8%,
+    #000 6.0%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.22) 1.6%,
+    rgba(0, 0, 0, 0.68) 3.8%,
+    #000 6.0%,
+    #000 100%
+  );
+}
+
+/* Live Animated Quote & Brush-Script Couple Name overlaid on clean watercolor sky */
+.sky-overlay-content {
+  position: absolute;
+  top: 6.4%;
+  left: 0;
+  right: 0;
+  padding: 0 1.85rem;
+  text-align: center;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.sky-quote-text {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.68;
+  color: #4D5944;
+  max-width: 315px;
+  margin: 0 auto 0.85rem;
+}
+
+.sky-quote-source {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #4D5944;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.5rem;
+}
+
+.sky-couple-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+  color: #55634B;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.35);
+}
+
+.sky-couple-line1 {
+  font-family: var(--font-brush);
+  font-size: 3.35rem;
+  transform: rotate(-4deg);
+  letter-spacing: 0.01em;
+}
+
+.sky-couple-line2 {
+  font-family: var(--font-brush);
+  font-size: 3.1rem;
+  transform: rotate(-3deg);
+  margin-top: -0.15rem;
+}
+
+.hero-banner-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Soft transition from bottom sky-cloud strip of hero banner into warm cream page */
+.hero-banner-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5.5%;
+  background: linear-gradient(to bottom, rgba(244, 239, 225, 0) 0%, var(--bg-cream) 100%);
+  pointer-events: none;
+}
+
+/* 5 Interactive Music Hotspots aligned exactly on top of hero-getting-married.jpg icons */
+.banner-music-btn {
+  position: absolute;
+  top: 81.84%;
+  transform: translate(-50%, -50%);
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  z-index: 4;
+  transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.banner-music-btn:hover,
+.banner-music-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+  outline: none;
+}
+
+.banner-music-btn:active {
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
+.banner-btn-heart {
+  left: 18.4%;
+  width: 9.5%;
+  aspect-ratio: 1 / 1;
+  color: #E25B5B;
+}
+
+.banner-btn-heart .banner-heart-filled {
+  width: 66%;
+  height: 66%;
+  animation: heartPop 0.4s var(--ease-spring);
+}
+
+.banner-btn-prev {
+  left: 34.55%;
+  width: 9%;
+  aspect-ratio: 1 / 1;
+}
+
+.banner-btn-play {
+  left: 50.17%;
+  width: 12.6%;
+  aspect-ratio: 1 / 1;
+}
+
+.banner-pause-badge {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #FAF8F2;
+  color: #54624D;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.banner-pause-badge svg {
+  width: 52%;
+  height: 52%;
+}
+
+.banner-btn-next {
+  left: 65.8%;
+  width: 9%;
+  aspect-ratio: 1 / 1;
+}
+
+.banner-btn-plus {
+  left: 81.77%;
+  width: 9.5%;
+  aspect-ratio: 1 / 1;
+}
+
+.hero-heading {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+}
+
+.hero-illustration {
+  max-width: 255px;
+  margin-bottom: 1.6rem;
+}
+
+/* ============================================================================
+   1. MUSIC PLAYER & QUOTE
+   ============================================================================ */
+
+.music-player {
+  max-width: 306px;
+  margin: 0 auto 2.8rem;
+  padding: 1.1rem 1.25rem 1.2rem;
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(255, 254, 250, 0.92), rgba(246, 240, 226, 0.72));
+  border: 1px solid rgba(58, 54, 48, 0.12);
+  box-shadow: var(--shadow-card);
+}
+
+.music-prompt {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-bottom: 0.78rem;
+}
+
+.music-progress-wrap {
+  margin-bottom: 0.85rem;
+}
+
+.music-progress-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(58, 54, 48, 0.13);
+  overflow: hidden;
+  margin-bottom: 0.4rem;
+}
+
+.music-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-green), var(--accent-yellow));
+  border-radius: 99px;
+  transition: width 0.35s linear;
+}
+
+.music-track-title {
+  display: block;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+}
+
+.music-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.35rem;
+}
+
+.music-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, color 0.2s ease;
+}
+
+.music-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.music-btn:hover {
+  background: rgba(58, 54, 48, 0.07);
+  transform: scale(1.1);
+}
+
+.music-btn.is-liked {
+  color: var(--accent-heart);
+  animation: heartPop 0.4s var(--ease-spring);
+}
+
+.music-btn.is-liked svg {
+  fill: var(--accent-heart);
+}
+
+.music-btn-play {
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(145deg, #4B463F, #2E2A24);
+  color: #FFFDF8;
+  box-shadow: 0 6px 16px rgba(46, 42, 36, 0.28);
+}
+
+.music-btn-play:hover {
+  background: #23201C;
+  transform: scale(1.08);
+}
+
+.music-btn-play svg {
+  width: 20px;
+  height: 20px;
+}
+
+.quote-block {
+  max-width: 325px;
+  margin: 0 auto 2.5rem;
+}
+
+.quote-ornament {
+  font-family: var(--font-serif);
+  font-size: 3.2rem;
+  line-height: 0.65;
+  color: var(--accent-yellow);
+  margin-bottom: 0.45rem;
+}
+
+.quote-text {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.72;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.quote-source {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hill-feature {
+  margin-top: 1.2rem;
+}
+
+.hill-illustration {
+  max-width: 345px;
+}
+
+.script-couple-caption {
+  font-family: var(--font-script);
+  font-size: 1.95rem;
+  color: var(--text-primary);
+  margin-top: 0.35rem;
+}
+
+/* ============================================================================
+   2. GREETING & BRIDE AND GROOM (Supports Sage-Green Scalloped Editorial Theme)
+   ============================================================================ */
+
+.section-couple {
+  padding-top: 3rem;
+  padding-bottom: 3.4rem;
+}
+
+.section-couple.is-sage-theme {
+  background: #59654D;
+  color: #FAF7F0;
+  padding-top: 4.4rem;
+  padding-bottom: 4rem;
+}
+
+.couple-scallop-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  background-repeat: repeat-x;
+  background-size: 48px 22px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='22' viewBox='0 0 48 22'%3E%3Cpath d='M0 2 C8 20 40 20 48 2' fill='none' stroke='%23FAF7F0' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.couple-scallop-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  background-repeat: repeat-x;
+  background-size: 48px 22px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='22' viewBox='0 0 48 22'%3E%3Cpath d='M0 20 C8 2 40 2 48 20' fill='none' stroke='%23FAF7F0' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.bismillah-img-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.15rem;
+}
+
+.bismillah-img {
+  width: 215px;
+  max-width: 72%;
+  height: auto;
+  display: block;
+}
+
+.section-couple.is-sage-theme .salutation {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: #FAF7F0;
+  margin-bottom: 1rem;
+  letter-spacing: 0.01em;
+}
+
+.section-couple.is-sage-theme .intro-message {
+  color: rgba(250, 247, 240, 0.9);
+  font-size: 0.85rem;
+  max-width: 330px;
+}
+
+.section-couple.is-sage-theme .stacked-heading {
+  margin-top: 2.1rem;
+  margin-bottom: 1rem;
+}
+
+.section-couple.is-sage-theme .stacked-script {
+  color: #FAF7F0;
+  font-size: 2.35rem;
+}
+
+.section-couple.is-sage-theme .stacked-caps {
+  color: #FAF7F0;
+  font-weight: 400;
+  font-size: 1.12rem;
+  letter-spacing: 0.24em;
+}
+
+.bride-art-stage,
+.groom-art-stage {
+  margin: 0.45rem -1.65rem 0.95rem;
+  width: calc(100% + 3.3rem);
+  display: flex;
+  justify-content: center;
+  background: transparent;
+}
+
+.groom-art-stage {
+  margin-top: 0.15rem;
+  margin-bottom: 0.75rem;
+}
+
+.bride-art-img,
+.groom-art-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  /* Soft vertical edge feather so both artworks dissolve 100% invisibly into #59654D */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 4.5%, #000 95.5%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 4.5%, #000 95.5%, transparent 100%);
+}
+
+/* Warm Golden Yellow for Bride & Groom Names (matching the wavy gold frames & "&") */
+.section-couple.is-sage-theme .person-name {
+  color: #F2C955;
+  font-size: 2.3rem;
+  text-shadow: 0 2px 10px rgba(32, 38, 26, 0.22);
+}
+
+.section-couple.is-sage-theme .person-parents {
+  color: rgba(250, 247, 240, 0.88);
+}
+
+.section-couple.is-sage-theme .ampersand-divider {
+  color: #E5BA54;
+  font-size: 2.75rem;
+  margin: 0.9rem 0 0.25rem;
+}
+
+.bismillah {
+  font-family: var(--font-arabic);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.65rem;
+  line-height: 1.8;
+}
+
+.salutation {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.intro-message {
+  font-size: 0.87rem;
+  color: var(--text-muted);
+  max-width: 320px;
+  margin: 0 auto;
+  line-height: 1.75;
+}
+
+.soft-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 2.3rem auto;
+  max-width: 230px;
+  color: var(--text-muted);
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(58, 54, 48, 0.25), transparent);
+}
+
+.divider-daisy {
+  width: 22px;
+  height: 22px;
+  color: var(--accent-yellow);
+  animation: slowSpin 18s linear infinite;
+}
+
+.couple-profiles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.95rem;
+  margin-top: 1.45rem;
+}
+
+.person-card {
+  max-width: 320px;
+}
+
+.person-name {
+  font-family: var(--font-script);
+  font-size: 2.1rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 0.35rem;
+}
+
+.person-parents {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.68;
+}
+
+.ampersand-divider {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent-yellow-dark);
+  line-height: 1;
+  margin: 0.3rem 0;
+}
+
+/* ============================================================================
+   3. SAVE THE DATE + WATERCOLOR SKY + STROKE-DRAWN HEART + VENUE LINE-ART
+   ============================================================================ */
+
+.section-save-date {
+  padding-top: 3.4rem;
+  padding-bottom: 2.2rem;
+  overflow: hidden;
+}
+
+.section-save-date.has-sky-bg {
+  padding-top: 3.6rem;
+  padding-bottom: 2.4rem;
+  background-color: var(--bg-cream);
+}
+
+.save-date-sky-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 62%;
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+  /* Soft seamless watercolor sky fade into warm cream paper below */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 48%, rgba(0, 0, 0, 0.52) 74%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 48%, rgba(0, 0, 0, 0.52) 74%, transparent 100%);
+}
+
+.section-save-date > *:not(.save-date-sky-bg) {
+  position: relative;
+  z-index: 2;
+}
+
+/* 2-line Staggered Brush Calligraphy "Save / the Date" matching reference & IG */
+.save-date-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 400;
+  color: #55634B;
+  margin-bottom: 1.85rem;
+  line-height: 0.98;
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.45);
+}
+
+.sd-line-top {
+  display: inline-block;
+  font-family: var(--font-brush);
+  font-size: 3.6rem;
+  transform: rotate(-4deg);
+  letter-spacing: 0.01em;
+}
+
+.sd-line-bottom {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.42rem;
+  margin-top: -0.25rem;
+}
+
+.sd-word-the {
+  font-family: var(--font-brush);
+  font-size: 1.95rem;
+  transform: rotate(-6deg);
+}
+
+.sd-word-date {
+  font-family: var(--font-brush);
+  font-size: 3.8rem;
+  transform: rotate(-4deg);
+}
+
+/* Clean Airy Calendar Strip (No heavy box, exact navy typography & blush pink heart) */
+.calendar-strip-wrap {
+  margin: 0.35rem auto 2rem;
+  max-width: 345px;
+  padding: 0.35rem 0.25rem;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.calendar-month {
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #1F406E;
+  margin-bottom: 0.85rem;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.45rem 0;
+  border: none;
+}
+
+.cal-day-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 58px;
+  color: #1F406E;
+  opacity: 0;
+  transform: translateY(14px) scale(0.92);
+  transition: opacity 0.55s var(--ease-editorial), transform 0.6s var(--ease-spring);
+}
+
+.calendar-strip-wrap.is-visible .cal-day-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.cal-day-num {
+  font-family: var(--font-sans);
+  font-size: 1.28rem;
+  font-weight: 500;
+  line-height: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.cal-day-item.is-wedding-day .cal-day-num {
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: #1B3B68;
+}
+
+/* Soft Blush-Pink Heart SVG that actively strokes itself around the wedding date! */
+.cal-heart-svg {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #DF9EA6;
+  z-index: 1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.cal-heart-path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  opacity: 0;
+}
+
+/* Triggered when Save the Date enters viewport: actively draws & gently breathes */
+.calendar-strip-wrap.is-visible .cal-heart-path {
+  animation:
+    drawHeartLoop 1.35s cubic-bezier(0.42, 0, 0.2, 1) 0.42s forwards,
+    heartDrawPulse 3.6s ease-in-out 2.0s infinite;
+}
+
+.calendar-year {
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #1F406E;
+  margin-top: 0.72rem;
+}
+
+.venue-illustration {
+  max-width: none;
+  margin: 0.4rem -1.65rem 0;
+  width: calc(100% + 3.3rem);
+  mix-blend-mode: multiply;
+}
+
+.venue-illustration .editorial-img {
+  mix-blend-mode: normal;
+  filter: brightness(1.07) contrast(1.08);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+/* ============================================================================
+   4. EVENT DETAILS (AKAD & WEDDING RECEPTION)
+   ============================================================================ */
+
+.section-events {
+  padding-top: 3rem;
+  padding-bottom: 3.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.6rem;
+}
+
+.event-block {
+  max-width: 335px;
+  margin: 0 auto;
+  padding: 1.85rem 1.45rem;
+  border-radius: 22px;
+  background: linear-gradient(170deg, rgba(255, 253, 248, 0.86), rgba(246, 240, 226, 0.58));
+  border: 1px solid rgba(58, 54, 48, 0.09);
+  box-shadow: 0 10px 26px rgba(72, 60, 40, 0.06);
+}
+
+.event-title {
+  font-size: 2.35rem;
+  margin-bottom: 0.85rem;
+}
+
+.event-date {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.event-time {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--accent-green);
+  margin-bottom: 0.95rem;
+}
+
+.event-venue {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.event-address {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 1.35rem;
+}
+
+.btn-map {
+  padding: 0.72rem 1.8rem;
+}
+
+.btn-map.is-visible .pin-bob {
+  animation: pinBounce 2.2s ease-in-out 0.9s infinite;
+}
+
+/* ============================================================================
+   5. THE WEDDING GIFT — STAGGERED & TILTED BANK CARDS!
+   ============================================================================ */
+
+.section-gift {
+  padding-top: 3.2rem;
+  padding-bottom: 3.4rem;
+}
+
+.gift-icon-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.35rem;
+  color: var(--accent-yellow-dark);
+}
+
+.line-icon-gift {
+  width: 48px;
+  height: 48px;
+}
+
+/* Vintage Notched-Corner Ticket Bank Cards — Staggered & Tilted Left/Right */
+.bank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.1rem;
+  max-width: 368px;
+  margin: 0.4rem auto 2.6rem;
+  padding: 0.75rem 0.25rem;
+}
+
+.bank-card {
+  width: 89%;
+  position: relative;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 1.35rem 1.4rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: 0.45rem;
+  filter: drop-shadow(0 10px 18px rgba(40, 48, 60, 0.11));
+  opacity: 0;
+  transition:
+    opacity 0.78s var(--ease-editorial),
+    transform 0.9s var(--ease-spring),
+    filter 0.28s ease;
+}
+
+.bank-ticket-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bank-card > *:not(.bank-ticket-frame) {
+  position: relative;
+  z-index: 2;
+}
+
+/* ODD CARD (BCA — top): Offset to LEFT + Tilted counter-clockwise (-4.8deg), slides in from LEFT */
+.bank-card:nth-child(odd) {
+  margin-right: auto;
+  margin-left: 0;
+  transform: translateX(-105px) rotate(-11deg) scale(0.92);
+}
+
+.bank-card:nth-child(odd).is-visible {
+  opacity: 1;
+  transform: translateX(0) rotate(-4.8deg) scale(1);
+}
+
+.bank-card:nth-child(odd).is-visible:hover {
+  transform: translateY(-4px) rotate(-2.5deg) scale(1.02);
+  filter: drop-shadow(0 16px 26px rgba(40, 48, 60, 0.16));
+}
+
+/* EVEN CARD (Mandiri — bottom): Offset to RIGHT + Tilted clockwise (+4.8deg), slides in from RIGHT */
+.bank-card:nth-child(even) {
+  margin-left: auto;
+  margin-right: 0;
+  transform: translateX(105px) rotate(11deg) scale(0.92);
+}
+
+.bank-card:nth-child(even).is-visible {
+  opacity: 1;
+  transform: translateX(0) rotate(4.8deg) scale(1);
+}
+
+.bank-card:nth-child(even).is-visible:hover {
+  transform: translateY(-4px) rotate(2.5deg) scale(1.02);
+  filter: drop-shadow(0 16px 26px rgba(40, 48, 60, 0.16));
+}
+
+.bank-logo-row {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  margin-bottom: 0.15rem;
+}
+
+.bank-logo-img {
+  height: 34px;
+  width: auto;
+  max-width: 140px;
+  object-fit: contain;
+  display: block;
+}
+
+.bank-name-fallback {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #133463;
+}
+
+.bank-number-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.bank-number {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #133463;
+  white-space: nowrap;
+}
+
+/* Crisp Yellow "Copy" Block Button replacing the yellow bank badge in the reference image */
+.btn-copy {
+  padding: 0.46rem 0.82rem;
+  font-size: 0.78rem;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(180deg, #FFD21F 0%, #F9C30B 100%);
+  color: #133463;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  box-shadow: 0 3px 9px rgba(249, 195, 11, 0.34);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s var(--ease-spring);
+}
+
+.btn-copy:hover {
+  background: linear-gradient(180deg, #FFDC42 0%, #F4BA00 100%);
+  transform: scale(1.06);
+}
+
+.btn-copy:active {
+  transform: scale(0.95);
+}
+
+.btn-copy.is-copied {
+  background: var(--accent-green);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(114, 141, 100, 0.35);
+}
+
+.bank-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(19, 52, 99, 0.22);
+  margin: 0.28rem 0 0.22rem;
+}
+
+.bank-holder-label {
+  font-size: 0.78rem;
+  color: #2B4973;
+  line-height: 1.25;
+}
+
+.bank-holder {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #133463;
+  line-height: 1.3;
+  margin-bottom: 0;
+}
+
+.physical-gift-block {
+  max-width: 315px;
+  margin: 0 auto;
+  padding-top: 0.4rem;
+}
+
+.physical-gift-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+}
+
+/* ============================================================================
+   6. RSVP & 7. WISH — ONE CONTINUOUS WATERCOLOR SKY + FLOATING PAPER CARDS
+   ============================================================================ */
+
+.sky-cards-band {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-cream);
+}
+
+.sky-cards-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/images/save-date-sky.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Hand-drawn organic sage-green scalloped wave borders above RSVP & below Wish */
+.sky-scallop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 26px;
+  z-index: 4;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 168px 26px;
+  /* Organic varied hand-drawn scallop loops matching reference image */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='26' viewBox='0 0 168 26'%3E%3Cpath d='M0 0 H168 V3 C161 19 135 20 126 4 C118 18 93 21 84 4 C75 20 50 18 42 3 C34 19 8 20 0 3 Z' fill='%23F4EFE1'/%3E%3Cpath d='M0 3 C8 20 34 19 42 3 C50 18 75 20 84 4 C93 21 118 18 126 4 C135 20 161 19 168 3' fill='none' stroke='%234D6149' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.sky-scallop-top {
+  top: 0;
+}
+
+.sky-scallop-bottom {
+  bottom: 0;
+  transform: scaleY(-1);
+  /* Seamlessly matches top sky blue (#67C6E6) of the closing "See you there!" scene */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='26' viewBox='0 0 168 26'%3E%3Cpath d='M0 0 H168 V3 C161 19 135 20 126 4 C118 18 93 21 84 4 C75 20 50 18 42 3 C34 19 8 20 0 3 Z' fill='%2367C6E6'/%3E%3Cpath d='M0 3 C8 20 34 19 42 3 C50 18 75 20 84 4 C93 21 118 18 126 4 C135 20 161 19 168 3' fill='none' stroke='%234D6149' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.section-rsvp.has-rsvp-sky {
+  position: relative;
+  z-index: 2;
+  padding: 4.1rem 1.35rem 1.8rem;
+  background: transparent;
+}
+
+.rsvp-paper-card {
+  position: relative;
+  z-index: 2;
+  max-width: 368px;
+  margin: 0 auto;
+  padding: 2.35rem 1.5rem 2.2rem;
+  border-radius: 20px;
+  background: #F6F4EC;
+  box-shadow: 0 18px 44px rgba(26, 48, 78, 0.13), 0 2px 10px rgba(26, 48, 78, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.rsvp-serif-heading {
+  font-family: var(--font-serif);
+  font-size: 2.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #152B4D;
+  line-height: 1.05;
+  margin-bottom: 0.9rem;
+}
+
+.rsvp-card-lead {
+  font-size: 0.84rem;
+  color: #2E3642;
+  line-height: 1.68;
+  max-width: 295px;
+  margin: 0 auto 1.75rem;
+}
+
+.rsvp-clean-form {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.rsvp-field-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #152B4D;
+  margin-bottom: 0.15rem;
+}
+
+.rsvp-field-input {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: 5px;
+  border: 1.25px solid #636B60;
+  background: rgba(255, 255, 255, 0.42);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: #152B4D;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rsvp-field-input:focus {
+  border-color: #152B4D;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(21, 43, 77, 0.12);
+}
+
+.rsvp-field-select {
+  cursor: pointer;
+  padding-right: 1rem;
+}
+
+.rsvp-choice-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.rsvp-choice-bar {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.rsvp-choice-bar input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rsvp-choice-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.72rem 1rem;
+  border-radius: 5px;
+  border: 1.25px solid #636B60;
+  background: rgba(255, 255, 255, 0.42);
+  color: #2B333D;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease, transform 0.18s ease;
+}
+
+.rsvp-choice-bar:hover .rsvp-choice-label {
+  border-color: #59654D;
+}
+
+.rsvp-choice-bar input:checked + .rsvp-choice-label,
+.rsvp-choice-bar.is-active .rsvp-choice-label {
+  background: #59654D;
+  border-color: #59654D;
+  color: #FAF8F2;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(89, 101, 77, 0.25);
+}
+
+.rsvp-choice-bar:active .rsvp-choice-label {
+  transform: scale(0.985);
+}
+
+.rsvp-submit-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.4rem;
+}
+
+.rsvp-navy-btn {
+  min-width: 126px;
+  padding: 0.72rem 2rem;
+  border-radius: 6px;
+  border: none;
+  background: #152A4A;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 7px 18px rgba(21, 42, 74, 0.26);
+  transition: transform 0.22s var(--ease-spring), background-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+.rsvp-navy-btn:hover {
+  background: #0F203A;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(21, 42, 74, 0.34);
+}
+
+.rsvp-navy-btn:active {
+  transform: scale(0.96);
+}
+
+.rsvp-navy-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* ============================================================================
+   7. WISH — MATCHING FLOATING CREAM CARD ON CONTINUOUS SKY
+   ============================================================================ */
+
+.section-wish.has-wish-sky {
+  position: relative;
+  z-index: 2;
+  padding: 1.2rem 1.35rem 4.4rem;
+  background: transparent;
+}
+
+.wish-paper-card .rsvp-serif-heading {
+  margin-bottom: 1.45rem;
+}
+
+.wish-submit-wrap {
+  justify-content: flex-end;
+}
+
+.wish-card-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(21, 43, 77, 0.14);
+  margin: 1.7rem 0 1.25rem;
+}
+
+.wish-more-btn {
+  margin-top: 0.9rem;
+  padding: 0.56rem 1.4rem;
+  border-radius: 6px;
+  border: 1.25px solid #636B60;
+  background: transparent;
+  color: #152B4D;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.wish-more-btn:hover {
+  background: #59654D;
+  border-color: #59654D;
+  color: #FAF8F2;
+}
+
+.editorial-form {
+  max-width: 335px;
+  margin: 0 auto;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem 1.3rem;
+  border-radius: 22px;
+  background: linear-gradient(170deg, rgba(255, 253, 248, 0.9), rgba(246, 240, 226, 0.65));
+  border: 1px solid rgba(58, 54, 48, 0.1);
+  box-shadow: var(--shadow-card);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.76rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(58, 54, 48, 0.16);
+  background: #FFFDF9;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-input:focus {
+  border-color: var(--accent-yellow);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(235, 181, 34, 0.25);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+
+.radio-pill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.radio-pill {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.radio-pill input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radio-pill-box {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.74rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid rgba(58, 54, 48, 0.14);
+  background: #FFFDF9;
+  font-size: 0.86rem;
+  color: var(--text-primary);
+  transition: all 0.22s ease;
+}
+
+.radio-pill-box::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.8px solid var(--text-muted);
+  flex-shrink: 0;
+  transition: all 0.22s ease;
+}
+
+.radio-pill input:checked + .radio-pill-box {
+  border-color: var(--accent-yellow);
+  background: rgba(235, 181, 34, 0.16);
+  font-weight: 600;
+}
+
+.radio-pill input:checked + .radio-pill-box::before {
+  border-color: var(--accent-yellow);
+  background: var(--accent-yellow);
+  box-shadow: inset 0 0 0 3px #FFFFFF;
+}
+
+.form-group.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.btn-submit {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.8rem 1.5rem;
+}
+
+.btn-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.form-feedback {
+  text-align: center;
+  font-size: 0.82rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(114, 141, 100, 0.18);
+  color: #314B25;
+  font-weight: 600;
+  animation: coverPopIn 0.4s var(--ease-spring) both;
+}
+
+.form-feedback.is-error {
+  background: rgba(201, 74, 74, 0.14);
+  color: #8E2828;
+}
+
+/* Wish Feed (Styled cleanly inside matching floating cream card) */
+.wish-feed {
+  max-width: 100%;
+  margin: 0 auto 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  text-align: left;
+}
+
+.wish-card {
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(99, 107, 96, 0.28);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  box-shadow: none;
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition: opacity 0.55s var(--ease-editorial), transform 0.6s var(--ease-spring);
+}
+
+.wish-card.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.wish-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.42rem;
+}
+
+.wish-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #59654D;
+  color: #FAF8F2;
+  font-size: 0.72rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wish-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.wish-author {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #152B4D;
+  line-height: 1.2;
+}
+
+.wish-time {
+  font-size: 0.71rem;
+  color: #636B60;
+}
+
+.wish-body {
+  font-size: 0.83rem;
+  color: #2E3642;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+/* ============================================================================
+   8. COUNTDOWN & CLOSING (Full Storybook Scene Mode + Live Frosted Timer!)
+   ============================================================================ */
+
+.section-closing {
+  padding-top: 3.1rem;
+  padding-bottom: 2.2rem;
+}
+
+.section-closing.has-closing-scene {
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  background: #67C6E6;
+}
+
+.closing-scene-bg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.section-closing.has-closing-scene .countdown-section {
+  position: absolute;
+  top: 5.2%;
+  left: 0;
+  right: 0;
+  padding: 0 1.5rem;
+  z-index: 3;
+}
+
+.section-closing.has-closing-scene #closing-heading {
+  font-family: var(--font-brush);
+  font-size: 2.95rem;
+  color: #FFFFFF;
+  margin-bottom: 0.75rem;
+  text-shadow: 0 4px 16px rgba(24, 66, 82, 0.25);
+  line-height: 1.08;
+}
+
+/* Keep the charming -8deg playful slant after animation lands! */
+.section-closing.has-closing-scene #closing-heading.is-visible {
+  transform: translate3d(0, 0, 0) scale(1) rotate(-8deg);
+}
+
+.section-closing.has-closing-scene .countdown-grid {
+  max-width: 326px;
+  gap: 0.55rem;
+  margin: 0.75rem auto 1.05rem;
+}
+
+.section-closing.has-closing-scene .countdown-box {
+  background: rgba(255, 255, 255, 0.74);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 10px;
+  padding: 0.55rem 0.25rem 0.5rem;
+  box-shadow: 0 6px 18px rgba(26, 68, 42, 0.14);
+}
+
+.section-closing.has-closing-scene .countdown-num {
+  font-family: var(--font-sans);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #164030;
+}
+
+.section-closing.has-closing-scene .countdown-unit {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  color: #1D4D3A;
+}
+
+.section-closing.has-closing-scene #btn-add-calendar {
+  background: linear-gradient(180deg, #FFD326 0%, #F9C30B 100%);
+  color: #1B3B2B;
+  font-weight: 600;
+  padding: 0.65rem 1.75rem;
+  box-shadow: 0 8px 20px rgba(24, 62, 34, 0.22);
+}
+
+.section-closing.has-closing-scene #btn-add-calendar:hover {
+  background: linear-gradient(180deg, #FFDC47 0%, #F4BA00 100%);
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.65rem;
+  max-width: 332px;
+  margin: 1.35rem auto 1.75rem;
+  perspective: 600px;
+}
+
+.countdown-box {
+  background: linear-gradient(165deg, #FFFDF9 0%, #F5ECDA 100%);
+  border: 1px solid rgba(195, 165, 105, 0.32);
+  border-radius: 16px;
+  padding: 0.92rem 0.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.18rem;
+  box-shadow: 0 8px 20px rgba(72, 60, 40, 0.08);
+}
+
+.countdown-num {
+  font-family: var(--font-serif);
+  font-size: 1.78rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-primary);
+  display: inline-block;
+}
+
+.countdown-num.is-ticking {
+  animation: secTickPop 0.32s var(--ease-spring);
+}
+
+.countdown-unit {
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--accent-green);
+}
+
+.closing-feature {
+  margin-top: 2.8rem;
+}
+
+.closing-illustration {
+  max-width: 345px;
+}
+
+/* ============================================================================
+   9. FOOTER & FLOATING CONTROLS
+   ============================================================================ */
+
+.inv-footer {
+  padding: 2.8rem 1.5rem 3.8rem;
+  text-align: center;
+  background: #FAF9F4;
+  border-top: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.05rem;
+}
+
+.footer-logo-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-brand-logo {
+  width: 225px;
+  max-width: 72%;
+  height: auto;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.footer-credit {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer-credit strong {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.footer-heart {
+  color: var(--accent-heart);
+}
+
+.footer-ig-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  transition: background-color 0.22s ease, transform 0.25s var(--ease-spring);
+}
+
+.footer-ig-img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  display: block;
+}
+
+.footer-ig-btn:hover {
+  background: rgba(235, 181, 34, 0.24);
+  transform: translateY(-2px) scale(1.1);
+}
+
+/* Floating Vinyl Music Disc Button */
+.floating-music-btn {
+  position: fixed;
+  bottom: 20px;
+  right: max(18px, calc(50% - 196px));
+  z-index: 60;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 253, 248, 0.85);
+  background: transparent;
+  box-shadow: 0 8px 22px rgba(32, 28, 22, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  opacity: 0.72;
+  transition: transform 0.22s var(--ease-spring), opacity 0.22s ease, box-shadow 0.22s ease;
+}
+
+.floating-music-btn:hover {
+  opacity: 1;
+  box-shadow: 0 10px 26px rgba(32, 28, 22, 0.38);
+}
+
+.floating-vinyl-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.floating-music-btn.is-playing {
+  opacity: 1;
+  animation: slowSpin 5.5s linear infinite;
+}
+
+.brand-watermark {
+  position: fixed;
+  bottom: 14px;
+  left: max(14px, calc(50% - 200px));
+  z-index: 50;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(58, 54, 48, 0.78);
+  color: #F4EFE1;
+  pointer-events: none;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translate(-50%, 24px) scale(0.94);
+  z-index: 200;
+  background: var(--text-primary);
+  color: #FFFDF8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.68rem 1.3rem;
+  border-radius: 999px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.32s var(--ease-spring);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* ============================================================================
+   CHOREOGRAPHED SCROLL ANIMATION SYSTEM (data-anim)
+   Every element enters with bespoke directional motion & replays smoothly!
+   ============================================================================ */
+
+.anim {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.72s var(--ease-editorial),
+    transform 0.82s var(--ease-editorial),
+    filter 0.72s var(--ease-editorial);
+}
+
+/* 1. Directional Side-to-Center Slides (Bride Left, Groom Right, WA Button, RSVP fields) */
+.anim[data-anim="slide-left"] {
+  transform: translateX(-62px);
+}
+.anim[data-anim="slide-left-far"] {
+  transform: translateX(-108px) rotate(-2deg);
+  transition-duration: 0.92s;
+  transition-timing-function: var(--ease-spring);
+}
+.anim[data-anim="slide-right"] {
+  transform: translateX(62px);
+}
+.anim[data-anim="slide-right-far"] {
+  transform: translateX(108px) rotate(2deg);
+  transition-duration: 0.92s;
+  transition-timing-function: var(--ease-spring);
+}
+
+/* Side-slide with playful spring overshoot (Whatsapp Number & Add to Calendar) */
+.anim[data-anim="slide-left-spring"] {
+  transform: translateX(-115px) rotate(-3.5deg) scale(0.92);
+  transition-duration: 0.88s;
+  transition-timing-function: var(--ease-spring);
+}
+.anim[data-anim="slide-right-spring"] {
+  transform: translateX(115px) rotate(3.5deg) scale(0.92);
+  transition-duration: 0.88s;
+  transition-timing-function: var(--ease-spring);
+}
+
+/* 2. Soft Editorial Vertical & Blur Entrances */
+.anim[data-anim="fade-up"] {
+  transform: translateY(24px);
+}
+.anim[data-anim="blur-up"] {
+  transform: translateY(20px);
+  filter: blur(4px);
+}
+.anim[data-anim="rise-scale"] {
+  transform: translateY(28px) scale(0.92);
+  transition-timing-function: var(--ease-spring);
+}
+
+/* 3. Expressive Pops & Bounces (Headings, See Location, Gift Icon, See You There!) */
+.anim[data-anim="pop-down"] {
+  transform: translateY(-20px) scale(0.9);
+  transition-timing-function: var(--ease-spring);
+}
+.anim[data-anim="pop-spring"] {
+  transform: scale(0.62) rotate(-6deg);
+  transition-duration: 0.72s;
+  transition-timing-function: var(--ease-spring);
+}
+.anim[data-anim="btn-bounce-in"] {
+  transform: translateY(24px) scale(0.72);
+  transition-duration: 0.76s;
+  transition-timing-function: var(--ease-spring);
+}
+.anim[data-anim="gift-drop"] {
+  transform: translateY(-32px) scale(0.65) rotate(-14deg);
+  transition-duration: 0.85s;
+  transition-timing-function: var(--ease-spring);
+}
+.anim[data-anim="see-you-pop"] {
+  transform: translateY(26px) scale(0.72) rotate(-4deg);
+  transition-duration: 0.86s;
+  transition-timing-function: var(--ease-spring);
+}
+
+/* 4. Countdown 3D Flip-Wave Cards */
+.anim[data-anim="cd-flip"] {
+  transform: translateY(30px) rotateX(-38deg) scale(0.84);
+  transform-origin: top center;
+  transition-duration: 0.78s;
+  transition-timing-function: var(--ease-spring);
+}
+
+/* 5. Illustrations & Divider */
+.anim[data-anim="zoom-soft"] {
+  transform: scale(0.88) translateY(16px);
+  transition-duration: 0.9s;
+}
+.anim[data-anim="expand-x"] {
+  transform: scaleX(0.35);
+}
+.anim[data-anim="calendar-draw"] {
+  transform: translateY(22px) scale(0.95);
+}
+
+/* Active Visible State */
+.anim.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  filter: blur(0);
+}
+
+/* ============================================================================
+   KEYFRAME ANIMATIONS
+   ============================================================================ */
+
+@keyframes coverFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes coverZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes coverPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.76);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Active hand-drawn heart stroke animation around the wedding date! */
+@keyframes drawHeartLoop {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0.25;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes heartDrawPulse {
+  0%, 100% {
+    transform: scale(1);
+    transform-origin: center;
+  }
+  50% {
+    transform: scale(1.07);
+    transform-origin: center;
+  }
+}
+
+@keyframes pinBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-3.5px);
+  }
+  65% {
+    transform: translateY(0.5px);
+  }
+}
+
+@keyframes secTickPop {
+  0% {
+    transform: scale(1.18) translateY(-2px);
+    color: var(--accent-yellow-dark);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    color: var(--text-primary);
+  }
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.38);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ambientBreath {
+  0%, 100% {
+    transform: translate(-50%, -52%) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate(-50%, -52%) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim,
+  .bank-card,
+  .wish-card,
+  .cal-day-item {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .cal-heart-path {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}
