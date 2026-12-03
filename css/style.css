@@ -464,12 +464,12 @@ body.cover-locked {
 /* Interactive clickable button aligned pixel-accurately over the video's "Open Invitation" button */
 .cover-video-hotspot {
   position: absolute;
-  left: 31%;
-  top: 87.6%;
-  width: 38%;
-  height: 5.8%;
+  left: 30%;
+  top: 94.2%;
+  width: 40%;
+  height: 5.5%;
   border: none;
-  border-radius: 12px;
+  border-radius: 14px;
   background: transparent;
   cursor: pointer;
   z-index: 5;
@@ -591,21 +591,21 @@ body.cover-locked {
 
 .sky-quote-text {
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 500;
-  line-height: 1.68;
+  line-height: 1.58;
   color: #4D5944;
-  max-width: 315px;
-  margin: 0 auto 0.85rem;
+  max-width: 325px;
+  margin: 0 auto 0.65rem;
 }
 
 .sky-quote-source {
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   color: #4D5944;
   letter-spacing: 0.03em;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.05rem;
 }
 
 .sky-couple-lockup {
@@ -1459,6 +1459,17 @@ body.cover-locked {
   filter: drop-shadow(0 16px 26px rgba(40, 48, 60, 0.16));
 }
 
+/* When only 1 bank account is configured, center the ticket card cleanly with gentle tilt */
+.bank-card:only-child {
+  margin-left: auto;
+  margin-right: auto;
+  width: 90%;
+}
+
+.bank-card:only-child.is-visible {
+  transform: translateX(0) rotate(-2.4deg) scale(1);
+}
+
 .bank-logo-row {
   display: flex;
   align-items: center;
@@ -1607,8 +1618,8 @@ body.cover-locked {
 .sky-scallop-bottom {
   bottom: 0;
   transform: scaleY(-1);
-  /* Seamlessly matches top sky blue (#67C6E6) of the closing "See you there!" scene */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='26' viewBox='0 0 168 26'%3E%3Cpath d='M0 0 H168 V3 C161 19 135 20 126 4 C118 18 93 21 84 4 C75 20 50 18 42 3 C34 19 8 20 0 3 Z' fill='%2367C6E6'/%3E%3Cpath d='M0 3 C8 20 34 19 42 3 C50 18 75 20 84 4 C93 21 118 18 126 4 C135 20 161 19 168 3' fill='none' stroke='%234D6149' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  /* Seamlessly matches top sky blue (#72D4F1) of the updated closing "See you there!" scene */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='26' viewBox='0 0 168 26'%3E%3Cpath d='M0 0 H168 V3 C161 19 135 20 126 4 C118 18 93 21 84 4 C75 20 50 18 42 3 C34 19 8 20 0 3 Z' fill='%2372D4F1'/%3E%3Cpath d='M0 3 C8 20 34 19 42 3 C50 18 75 20 84 4 C93 21 118 18 126 4 C135 20 161 19 168 3' fill='none' stroke='%234D6149' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 .section-rsvp.has-rsvp-sky {
@@ -1784,6 +1795,11 @@ body.cover-locked {
   z-index: 2;
   padding: 1.2rem 1.35rem 4.4rem;
   background: transparent;
+}
+
+/* Generous top breathing room below top scalloped border when RSVP is disabled */
+.section-wish.has-wish-sky.is-first-sky-card {
+  padding-top: 4.1rem;
 }
 
 .wish-paper-card .rsvp-serif-heading {
@@ -2041,7 +2057,7 @@ body.cover-locked {
   padding: 0;
   position: relative;
   overflow: hidden;
-  background: #67C6E6;
+  background: #72D4F1;
 }
 
 .closing-scene-bg {

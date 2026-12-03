@@ -410,6 +410,7 @@
     // --- RSVP ---
     if (!DATA.features?.rsvp?.enabled) {
       $("section-rsvp").classList.add("hidden");
+      $("section-wish").classList.add("is-first-sky-card");
     } else {
       $("rsvp-lead").textContent = T.rsvpLead;
       $("label-rsvp-name").textContent = T.name;
@@ -507,7 +508,9 @@
     $(`${prefix}-title`).textContent = ev.title || "";
     $(`${prefix}-date`).textContent = formatFullDate(ev.date);
     $(`${prefix}-time`).textContent = ev.time || "";
-    $(`${prefix}-venue`).textContent = ev.venueName || "";
+    const venueEl = $(`${prefix}-venue`);
+    venueEl.textContent = ev.venueName || "";
+    venueEl.classList.toggle("hidden", !ev.venueName);
     $(`${prefix}-address`).textContent = ev.address || "";
 
     const mapBtn = $(`${prefix}-map-btn`);
