@@ -51,8 +51,8 @@ window.WEDDING_DATA = {
 
   music: {
     enabled: true,
-    audioSrc: "assets/audio/backsound.mp3?v=2",
-    songTitle: "Ini Abadi — Perunggu",
+    audioSrc: "assets/audio/backsound.mp3?v=3",
+    songTitle: "Risk It All",
     promptText: "",
   },
 
