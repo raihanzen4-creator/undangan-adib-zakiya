@@ -71,7 +71,7 @@ window.WEDDING_DATA = {
     showBismillah: true,
     sageTheme: true,
     bismillahImage: "assets/images/bismillah-white.png",
-    bridePortraitArt: "assets/images/bride-frame-art.jpg?v=3",
+    bridePortraitArt: "assets/images/bride-frame-art.jpg?v=4",
     groomPortraitArt: "assets/images/groom-frame-art.jpg?v=4",
     salutation: "Assalamu'alaikum Warahmatullahi Wabarakatuh",
     introMessage: "",
