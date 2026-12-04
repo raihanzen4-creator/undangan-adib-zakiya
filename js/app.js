@@ -584,7 +584,7 @@
         <div class="bank-logo-row">${logoHtml}</div>
         <div class="bank-number-row">
           <span class="bank-number">${escapeHtml(acc.number)}</span>
-          <button type="button" class="btn-copy" data-copy="${escapeHtml(acc.number)}">
+          <button type="button" class="btn-copy" data-copy="${escapeHtml(String(acc.number).replace(/\s+/g, ""))}">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="9" y="9" width="13" height="13" rx="2"></rect>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -822,8 +822,8 @@
         MusicEngine.play();
       }
 
-      // Initialize scroll choreographer right after cover lifts
-      setTimeout(setupScrollChoreography, 180);
+      // Initialize scroll choreographer right after cover lifts so above-fold/nearby items animate visibly
+      setTimeout(setupScrollChoreography, 260);
     };
 
     $("btn-open-invitation").addEventListener("click", openHandler);
@@ -1120,19 +1120,20 @@
           } else {
             // Re-arm animations when element scrolls well out of view so scrolling back replays them!
             const rect = entry.boundingClientRect;
-            if (rect.top > window.innerHeight + 60 || rect.bottom < -80) {
+            if (rect.top > window.innerHeight + 24 || rect.bottom < -40) {
               el.style.transitionDelay = "0ms";
               el.classList.remove("is-visible");
             }
           }
         });
       },
-      { threshold: 0.14, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
     );
   }
 
   function observeDynamicElements(nodeList) {
     if (!nodeList || !nodeList.length) return;
+    if (document.body.classList.contains("cover-locked")) return;
     if (!motionObserver) {
       nodeList.forEach((el) => el.classList.add("is-visible"));
       return;
@@ -1145,6 +1146,10 @@
     motionObserver = createMotionObserver();
 
     const targets = document.querySelectorAll(".anim, .bank-card, .wish-card");
+    targets.forEach((el) => {
+      el.style.transitionDelay = "0ms";
+      el.classList.remove("is-visible");
+    });
     observeDynamicElements(targets);
   }
 
@@ -1157,6 +1162,8 @@
   setupCover();
   setupRsvp();
   setupWish();
-  // Prepare observer immediately (re-triggered cleanly on Cover open too)
-  setupScrollChoreography();
+  // Only start scroll choreography immediately if cover is not locked; otherwise it launches on Open Invitation
+  if (!document.body.classList.contains("cover-locked")) {
+    setupScrollChoreography();
+  }
 })();

@@ -17,7 +17,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
 </head>
 <body class="cover-locked">
   <!-- Soft ambient backdrop visible on desktop screens -->
@@ -233,10 +233,10 @@
             <blockquote class="sky-quote-text anim" data-anim="blur-up" id="sky-quote-text"></blockquote>
             <p class="sky-quote-source anim" data-anim="fade-up" data-delay="140" id="sky-quote-source">Surah Ar-Rum 21</p>
 
-            <!-- Couple Name slides smoothly FROM THE LEFT into the CENTER (matching IG video!) -->
-            <div class="sky-couple-lockup anim" data-anim="slide-left-far" data-delay="220" id="sky-couple-lockup">
-              <span class="sky-couple-line1" id="sky-couple-line1">Adib</span>
-              <span class="sky-couple-line2" id="sky-couple-line2">&amp; Zakya</span>
+            <!-- Couple Name slides smoothly from opposite sides into center with signature brush tilt -->
+            <div class="sky-couple-lockup" id="sky-couple-lockup">
+              <span class="sky-couple-line1 anim" data-anim="sky-name-left" data-delay="180" id="sky-couple-line1">Adib</span>
+              <span class="sky-couple-line2 anim" data-anim="sky-name-right" data-delay="340" id="sky-couple-line2">&amp; Zakiya</span>
             </div>
           </div>
         </div>
@@ -691,8 +691,8 @@
   <audio id="bg-audio" loop preload="metadata"></audio>
 
   <!-- Master Client Data (Edit ONLY data.js for each new client!) -->
-  <script src="data.js?v=7"></script>
+  <script src="data.js?v=8"></script>
   <!-- Invitation Engine -->
-  <script src="js/app.js?v=3"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>

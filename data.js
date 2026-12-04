@@ -139,13 +139,12 @@ window.WEDDING_DATA = {
         number: "1120023938231",
         holder: "ZAKIYATUR ROSYIDAH",
       },
-      // Rekening 2 ("Nyusul" di form) — hapus tanda komentar di bawah jika sudah ada:
-      // {
-      //   bank: "BCA",
-      //   logo: "assets/images/logo-bca.png",
-      //   number: "0000000000",
-      //   holder: "ADIB NURFAIS",
-      // },
+      {
+        bank: "BRI",
+        logo: "assets/images/logo-bri.png",
+        number: "5605 0104 6643 530",
+        holder: "ADIB NURFAIS",
+      },
     ],
     whatsappGift: {
       enabled: true,
