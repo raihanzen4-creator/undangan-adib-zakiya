@@ -33,13 +33,13 @@ window.WEDDING_DATA = {
   // ==========================================================================
   cover: {
     language: "id",                   // Pilihan dari Form: Bahasa Indonesia
-    coupleShortName: "Adib & Zakiya",
+    coupleShortName: "Adib & Rosy",
     coupleLine1: "Adib",
-    coupleLine2: "& Zakiya",
+    coupleLine2: "& Rosy",
     mainDate: "2026-12-26",           // Sabtu, 26 Desember 2026
     defaultGuestName: "Tamu Undangan",
-    openingVideo: "assets/video/opening-cover.mp4?v=3",
-    openingPoster: "assets/images/opening-poster.jpg?v=3",
+    openingVideo: "assets/video/opening-cover.mp4?v=4",
+    openingPoster: "assets/images/opening-poster.jpg?v=4",
     openingVideoFullFrame: true,
     openingBgColor: "#5C6F53",
     coverImage: "assets/images/couple-cover.jpg",
@@ -150,7 +150,7 @@ window.WEDDING_DATA = {
       enabled: true,
       note: "",
       phoneNumber: "628154058831",    // 08154058831
-      prefilledMessage: "Halo, saya ingin mengirimkan kado pernikahan untuk Adib & Zakiya. Boleh minta alamat pengirimannya?",
+      prefilledMessage: "Halo, saya ingin mengirimkan kado pernikahan untuk Adib & Rosy. Boleh minta alamat pengirimannya?",
     },
   },
 
@@ -168,7 +168,7 @@ window.WEDDING_DATA = {
       demoWishes: [
         {
           name: "Dina & Fajar",
-          message: "MasyaAllah, selamat menempuh hidup baru Adib & Zakiya! Semoga menjadi keluarga sakinah, mawaddah, warahmah sampai akhir hayat. Aamiin.",
+          message: "MasyaAllah, selamat menempuh hidup baru Adib & Rosy! Semoga menjadi keluarga sakinah, mawaddah, warahmah sampai akhir hayat. Aamiin.",
           time: "2 jam lalu",
         },
       ],
@@ -181,7 +181,7 @@ window.WEDDING_DATA = {
       timezoneOffset: "+07:00",
     },
     closing: {
-      fullSceneImage: "assets/images/closing-scene-clean.jpg?v=3",
+      fullSceneImage: "assets/images/closing-scene-clean.jpg?v=4",
       illustration: "assets/images/couple-hill-closing.jpg",
     },
   },
