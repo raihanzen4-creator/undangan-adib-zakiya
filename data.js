@@ -71,8 +71,8 @@ window.WEDDING_DATA = {
     showBismillah: true,
     sageTheme: true,
     bismillahImage: "assets/images/bismillah-white.png",
-    bridePortraitArt: "assets/images/bride-frame-art.jpg?v=4",
-    groomPortraitArt: "assets/images/groom-frame-art.jpg?v=4",
+    bridePortraitArt: "assets/images/bride-frame-art.jpg?v=5",
+    groomPortraitArt: "assets/images/groom-frame-art.jpg?v=5",
     salutation: "Assalamu'alaikum Warahmatullahi Wabarakatuh",
     introMessage: "",
   },
@@ -83,11 +83,11 @@ window.WEDDING_DATA = {
   couple: {
     bride: {
       fullName: "Zakiyatur Rosyidah",
-      parentsLine: "Putri tercinta dari Bapak Wahyudi & Ibu Nurhamidah",
+      parentsLine: "Putri tercinta dari\nBapak Wahyudi & Ibu Nurhamidah",
     },
     groom: {
       fullName: "Adib Nurfais",
-      parentsLine: "Putra tercinta dari Bapak Imron Rosadi & Ibu Umi Mahyati",
+      parentsLine: "Putra tercinta dari\nBapak Imron Rosadi & Ibu Umi Mahyati",
     },
   },
 
@@ -98,7 +98,7 @@ window.WEDDING_DATA = {
     enabled: true,
     skyTheme: true,
     skyBackground: "assets/images/save-date-sky.jpg",
-    venueIllustration: "assets/images/save-date-venue.jpg",
+    venueIllustration: "assets/images/save-date-venue.jpg?v=4",
   },
 
   event1: {

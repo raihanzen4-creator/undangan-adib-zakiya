@@ -1083,7 +1083,7 @@ body.cover-locked {
 }
 
 .person-card {
-  max-width: 320px;
+  max-width: 345px;
 }
 
 .person-name {
@@ -1099,6 +1099,7 @@ body.cover-locked {
   font-size: 0.85rem;
   color: var(--text-muted);
   line-height: 1.68;
+  white-space: pre-line;
 }
 
 .ampersand-divider {
@@ -1190,7 +1191,7 @@ body.cover-locked {
 
 /* Clean Airy Calendar Strip (No heavy box, exact navy typography & blush pink heart) */
 .calendar-strip-wrap {
-  margin: 0.35rem auto 2rem;
+  margin: 0.35rem auto 1.15rem;
   max-width: 345px;
   padding: 0.35rem 0.25rem;
   background: transparent;
@@ -1292,9 +1293,9 @@ body.cover-locked {
 
 .venue-illustration .editorial-img {
   mix-blend-mode: normal;
-  filter: brightness(1.07) contrast(1.08);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  filter: brightness(1.06) contrast(1.06);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 92%, transparent 100%);
 }
 
 /* ============================================================================
